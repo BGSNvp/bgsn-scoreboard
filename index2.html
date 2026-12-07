@@ -745,9 +745,12 @@
 
 <div class="saved-flash" id="savedFlash">✓ Overlay Updated</div>
 
+<div style="text-align:center;margin:28px 0 12px;"><button id="signOut" style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;letter-spacing:1px;padding:14px 28px;border-radius:6px;border:2px solid #888;background:#1a1d24;color:#fff;cursor:pointer;">SIGN OUT</button></div>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { requireSignIn, signOutButton } from "./bgsn-auth.js?v=1";
 
   const app = initializeApp({
     apiKey: "AIzaSyABNKTrQKTiw4U78JGDFAw9eZDZM-3gK2s",
@@ -758,6 +761,8 @@
     appId: "1:888144845710:web:fe848d883391be787622df"
   });
   const db = getFirestore(app);
+  requireSignIn(app, 'BGSN FOOTBALL');
+  signOutButton(document.getElementById('signOut'));
   const scoreRef = doc(db, 'scoreboard', 'live');
 
   const statusPill = document.getElementById('statusPill');

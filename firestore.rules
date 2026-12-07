@@ -1,0 +1,41 @@
+rules_version = '2';
+// Paste into Firebase console → Firestore Database → Rules → Publish (project bgsn-scoreboard).
+// Anyone can READ (overlays never sign in).
+// Only a signed-in phone can change the football scoreboard (scoreboard/...) or the stat tracker (footballGames/...).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    match /scoreboard/{docId} {
+      allow read: if true;
+      // The overlay (not signed in) may only write its answer to the clock camera.
+      allow write: if signedIn()
+        || (docId == 'webrtc' && resource != null && request.resource != null
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer']));
+    }
+    match /scoreboard/webrtc/senderCandidates/{id} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+    match /scoreboard/webrtc/receiverCandidates/{id} {
+      allow read: if true;
+      // The overlay (not signed in) adds its connection details here.
+      allow create: if true;
+      allow update, delete: if signedIn();
+    }
+
+    match /footballGames/{gameId} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+    match /footballGames/{gameId}/plays/{playId} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    // Sound board, ScoreStream and player overlay: still open, same as before.
+    match /soundboard/{docId} { allow read, write: if true; }
+    match /scorestream/{docId} { allow read, write: if true; }
+    match /playerOverlay/{docId} { allow read, write: if true; }
+  }
+}
