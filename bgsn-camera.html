@@ -175,6 +175,7 @@ button:active { opacity: 0.7; }
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, setDoc, onSnapshot, deleteDoc, collection, addDoc, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { requireSignIn } from "./bgsn-auth.js?v=1";
 
 const app = initializeApp({
   apiKey: "AIzaSyABNKTrQKTiw4U78JGDFAw9eZDZM-3gK2s",
@@ -185,6 +186,7 @@ const app = initializeApp({
   appId: "1:888144845710:web:fe848d883391be787622df"
 });
 const db = getFirestore(app);
+requireSignIn(app, 'CLOCK CAMERA', () => { if (localStream) stop(); });
 
 const statusEl = document.getElementById('status');
 const preview = document.getElementById('preview');
