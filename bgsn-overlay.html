@@ -1323,28 +1323,33 @@
   initDots();
 
   // Slower ticker: 35px/sec instead of 77px/sec
+  // Ticker text is shown exactly as typed, never read as HTML
+  const escTicker = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const tickerHtml = list => list.map(t => `<span class="ticker-item">${escTicker(t)}</span><span class="ticker-sep">&#9670;</span>`).join('');
+  const splitTicker = s => String(s || '').split('|').map(t => t.trim()).filter(Boolean);
   function fillTicker(el, items, speed, shift) {
-    if (!el || !items.length) return;
+    if (!el) return;
     // Skip the rebuild when the content is unchanged; rebuilding restarts the
     // scroll animation, which shows up as a jump mid-crawl.
     const sig = items.join('|');
     if (el.dataset.tickerSig === sig) { applyTickerSpeed(el.id, speed); return; }
     el.dataset.tickerSig = sig;
+    if (!items.length) { el.innerHTML = ''; return; }
     const viewW = window.innerWidth || 1920;
     // Repeat items until one set is wider than the viewport
     let set = [...items];
     const frag = document.createElement('div');
     frag.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;';
-    frag.innerHTML = set.map(t => `<span class="ticker-item">${t}</span><span class="ticker-sep">&#9670;</span>`).join('');
+    frag.innerHTML = tickerHtml(set);
     el.parentNode.appendChild(frag);
     while (frag.scrollWidth < viewW && set.length < items.length * 20) {
       set = set.concat(items);
-      frag.innerHTML = set.map(t => `<span class="ticker-item">${t}</span><span class="ticker-sep">&#9670;</span>`).join('');
+      frag.innerHTML = tickerHtml(set);
     }
     frag.remove();
     // Double for seamless loop
     const full = [...set, ...set];
-    el.innerHTML = full.map(t => `<span class="ticker-item">${t}</span><span class="ticker-sep">&#9670;</span>`).join('');
+    el.innerHTML = tickerHtml(full);
     requestAnimationFrame(() => {
       if (!(speed > 0)) {
         setStatic(el, Number(shift) || 0);
@@ -1806,15 +1811,13 @@
     if (d.ticker2On != null) window._ticker2On = d.ticker2On === true || d.ticker2On === 'true';
     applyTickerVisibility();
 
-    if (d.ticker) {
-      const items = d.ticker.split('|').map(t => t.trim()).filter(Boolean);
-      fillTicker(document.getElementById('tickerScroll'), items, window._tickerSpeed1, window._tickerShift1);
+    // An empty ticker field clears its bar
+    if (d.ticker != null) {
+      fillTicker(document.getElementById('tickerScroll'), splitTicker(d.ticker), window._tickerSpeed1, window._tickerShift1);
     }
     // Lower ticker (independent content from ticker2 field, falls back to ticker)
-    const ticker2Src = d.ticker2 || d.ticker;
-    if (ticker2Src) {
-      const items2 = ticker2Src.split('|').map(t => t.trim()).filter(Boolean);
-      fillTicker(document.getElementById('ticker2Scroll'), items2, window._tickerSpeed2, window._tickerShift2);
+    if (d.ticker2 != null || d.ticker != null) {
+      fillTicker(document.getElementById('ticker2Scroll'), splitTicker(d.ticker2 || d.ticker), window._tickerSpeed2, window._tickerShift2);
     }
     // Re-apply motion live even when content didn't change
     applyTickerSpeed('tickerScroll', window._tickerSpeed1, window._tickerShift1);

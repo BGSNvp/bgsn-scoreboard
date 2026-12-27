@@ -1068,12 +1068,14 @@
       prevAway = String(d.awayScore);
     }
 
-    if (d.ticker) {
-      const items = d.ticker.split('|').map(t => t.trim()).filter(Boolean);
+    // Ticker text is shown exactly as typed, never read as HTML; an empty field clears the bar
+    if (d.ticker != null) {
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const items = String(d.ticker).split('|').map(t => t.trim()).filter(Boolean);
       const doubled = [...items, ...items];
       const el = document.getElementById('tickerScroll');
       el.innerHTML = doubled
-        .map(t => `<span class="ticker-item">${t}</span><span class="ticker-sep">&#9670;</span>`)
+        .map(t => `<span class="ticker-item">${esc(t)}</span><span class="ticker-sep">&#9670;</span>`)
         .join('');
       // Slower ticker speed
       requestAnimationFrame(() => {

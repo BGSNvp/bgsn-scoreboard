@@ -1823,8 +1823,8 @@
       if (d.homeTimeouts != null) document.getElementById('homeTimeouts').value = d.homeTimeouts;
       if (d.awayTimeouts != null) document.getElementById('awayTimeouts').value = d.awayTimeouts;
       if (d.showDown != null) window.setShowDown(d.showDown === true || d.showDown === 'true');
-      if (d.ticker && !tickerDirty) document.getElementById('ticker').value = d.ticker;
-      if (d.ticker2 && !ticker2Dirty) document.getElementById('ticker2').value = d.ticker2;
+      if (d.ticker != null && !tickerDirty) document.getElementById('ticker').value = d.ticker;
+      if (d.ticker2 != null && !ticker2Dirty) document.getElementById('ticker2').value = d.ticker2;
       if (d.sponsor != null) document.getElementById('sponsor').value = d.sponsor;
       if (d.sponsorScale != null) { sponsorScalePct = Math.round(parseFloat(d.sponsorScale) * 100); updateSponsorScaleUI(); }
       if (d.boardScale != null) { boardScalePct = Math.round(parseFloat(d.boardScale) * 100); updateBoardScaleUI(); }
@@ -1877,8 +1877,8 @@
       if (d.homeTimeouts != null) document.getElementById('homeTimeouts').value = d.homeTimeouts;
       if (d.awayTimeouts != null) document.getElementById('awayTimeouts').value = d.awayTimeouts;
       if (d.showDown != null) window.setShowDown(d.showDown === true || d.showDown === 'true');
-      if (d.ticker && !tickerDirty) document.getElementById('ticker').value = d.ticker;
-      if (d.ticker2 && !ticker2Dirty) document.getElementById('ticker2').value = d.ticker2;
+      if (d.ticker != null && !tickerDirty) document.getElementById('ticker').value = d.ticker;
+      if (d.ticker2 != null && !ticker2Dirty) document.getElementById('ticker2').value = d.ticker2;
       if (d.sponsor != null) document.getElementById('sponsor').value = d.sponsor;
       if (d.sponsorScale != null) { sponsorScalePct = Math.round(parseFloat(d.sponsorScale) * 100); updateSponsorScaleUI(); }
       if (d.boardScale != null) { boardScalePct = Math.round(parseFloat(d.boardScale) * 100); updateBoardScaleUI(); }
@@ -2141,8 +2141,8 @@
             document.querySelectorAll('.dist-btn').forEach(b => b.classList.toggle('active', b.textContent.trim() === dd));
           }
         }
-        if (d.ticker && !tickerDirty) document.getElementById('ticker').value = d.ticker;
-        if (d.ticker2 && !ticker2Dirty) document.getElementById('ticker2').value = d.ticker2;
+        if (d.ticker != null && !tickerDirty) document.getElementById('ticker').value = d.ticker;
+        if (d.ticker2 != null && !ticker2Dirty) document.getElementById('ticker2').value = d.ticker2;
         if (d.sponsor != null) document.getElementById('sponsor').value = d.sponsor;
         if (d.sponsorScale != null) { sponsorScalePct = Math.round(parseFloat(d.sponsorScale) * 100); updateSponsorScaleUI(); }
         if (d.boardScale != null) { boardScalePct = Math.round(parseFloat(d.boardScale) * 100); updateBoardScaleUI(); }

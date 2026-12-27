@@ -1253,7 +1253,7 @@
       if (d.homeTimeouts != null) document.getElementById('homeTimeouts').value = d.homeTimeouts;
       if (d.awayTimeouts != null) document.getElementById('awayTimeouts').value = d.awayTimeouts;
       if (d.showDown != null) window.setShowDown(d.showDown === true || d.showDown === 'true');
-      if (d.ticker) document.getElementById('ticker').value = d.ticker;
+      if (d.ticker != null) document.getElementById('ticker').value = d.ticker;
       if (d.sponsor != null) document.getElementById('sponsor').value = d.sponsor;
       if (d.sponsorFontSize != null) { sponsorFontSize = d.sponsorFontSize; document.getElementById('sponsorFontVal').textContent = sponsorFontSize + 'px'; }
       if (d.boardScale != null) { boardScalePct = Math.round(parseFloat(d.boardScale) * 100); updateBoardScaleUI(); }
@@ -1289,7 +1289,7 @@
       if (d.homeTimeouts != null) document.getElementById('homeTimeouts').value = d.homeTimeouts;
       if (d.awayTimeouts != null) document.getElementById('awayTimeouts').value = d.awayTimeouts;
       if (d.showDown != null) window.setShowDown(d.showDown === true || d.showDown === 'true');
-      if (d.ticker) document.getElementById('ticker').value = d.ticker;
+      if (d.ticker != null) document.getElementById('ticker').value = d.ticker;
       if (d.sponsor != null) document.getElementById('sponsor').value = d.sponsor;
       if (d.sponsorFontSize != null) { sponsorFontSize = d.sponsorFontSize; document.getElementById('sponsorFontVal').textContent = sponsorFontSize + 'px'; }
       if (d.boardScale != null) { boardScalePct = Math.round(parseFloat(d.boardScale) * 100); updateBoardScaleUI(); }
@@ -1478,7 +1478,7 @@
             document.querySelectorAll('.dist-btn').forEach(b => b.classList.toggle('active', b.textContent.trim() === dd));
           }
         }
-        if (d.ticker) document.getElementById('ticker').value = d.ticker;
+        if (d.ticker != null) document.getElementById('ticker').value = d.ticker;
         if (d.sponsor != null) document.getElementById('sponsor').value = d.sponsor;
         if (d.sponsorFontSize != null) { sponsorFontSize = d.sponsorFontSize; document.getElementById('sponsorFontVal').textContent = sponsorFontSize + 'px'; }
         if (d.boardScale != null) { boardScalePct = Math.round(parseFloat(d.boardScale) * 100); updateBoardScaleUI(); }
